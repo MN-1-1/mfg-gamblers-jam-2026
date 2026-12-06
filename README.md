@@ -1,6 +1,17 @@
 # mfg-gamblers-jam-2026
-Jogo feito em Godot 4 para a The MFG Gambler's Jam
-Dia 0: esperando o tema me preparando pra game jam. 
-Dia 1: tema recebido "cranked to 11", começando a pensar como vou fazer o jogo. Ideia personagem tem que sair da escola antes que a mãe vá embora e deixe você lá, você tem que passar pelas salas em um certo tempo, se o tempo acabar você perde, a cad sal o tempo diminui e elas ficam mais fáceis. 
-Dia 2: fazendo os sprites, personagem principal, tile map da escola e obstaculos como estudantes e mochilas
 
+Jogo feito em **Godot 4** (GDScript) para a **The MFG Gambler's Jam 2026**.
+
+## 💡 Ideia / Concept
+- **Tema:** *Cranked to 11*
+- **Objetivo:** O personagem precisa sair correndo da escola antes que a mãe vá embora e deixe ele para trás. Você precisa atravessar cada sala dentro do tempo limite — se o tempo acabar, você perde. A cada sala o tempo diminui para níveis extremos, enquanto o caminho vai ficando mais simples e direto.
+
+## 📅 Devlog (Diário de Desenvolvimento)
+- **Dia 0:** Esperando o tema e preparando o projeto para a game jam.
+- **Dia 1:** Tema recebido (*"Cranked to 11"*), planejando a mecânica do jogo e o conceito de tempo decrescente.
+- **Dia 2:** Desenhando os sprites em pixel art — personagem principal, tilemap da escola e obstáculos (estudantes e mochilas).
+
+## 🛠️ Tecnologias / Tech Stack
+- **Engine:** Godot 4 (Compatibility Renderer)
+- **Linguagem:** GDScript
+- **Arte:** Pixel Art autoral
