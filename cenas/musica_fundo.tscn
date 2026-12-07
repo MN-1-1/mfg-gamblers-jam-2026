@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://c1y6v7rjqhgc"]
+
+[ext_resource type="AudioStream" uid="uid://cgr2gbh1o8csx" path="res://musica/fundo.ogg" id="1_4yoga"]
+
+[node name="MusicaFundo" type="AudioStreamPlayer" unique_id=529735815]
+stream = ExtResource("1_4yoga")
+volume_db = -10.0
+autoplay = true

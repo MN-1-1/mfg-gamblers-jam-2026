@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://ct44yh5ppkccu"]
+
+[ext_resource type="Script" uid="uid://cvgm51kss6xwc" path="res://scripts/player.gd" id="1_xojfc"]
+[ext_resource type="Texture2D" uid="uid://b8kpxgsll4ykn" path="res://sprites/menino (andando).png" id="2_15dsx"]
+[ext_resource type="Texture2D" uid="uid://clsb0qsua6pnj" path="res://sprites/menino(dash).png" id="3_8v4ht"]
+[ext_resource type="Texture2D" uid="uid://dpyy50l8nnap3" path="res://sprites/menino (idle).png" id="4_4y2i1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ogt8j"]
+atlas = ExtResource("2_15dsx")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rijvs"]
+atlas = ExtResource("2_15dsx")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mp0j6"]
+atlas = ExtResource("3_8v4ht")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8bq56"]
+atlas = ExtResource("4_4y2i1")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_x3wso"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ogt8j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rijvs")
+}],
+"loop": 1,
+"name": &"andando",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mp0j6")
+}],
+"loop": 1,
+"name": &"dash",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8bq56")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tgmcw"]
+size = Vector2(11, 2)
+
+[node name="player" type="Node2D" unique_id=770420010]
+
+[node name="player" type="CharacterBody2D" parent="." unique_id=366292703]
+scale = Vector2(1.5, 1.5)
+script = ExtResource("1_xojfc")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="player" unique_id=1618605157]
+sprite_frames = SubResource("SpriteFrames_x3wso")
+animation = &"idle"
+
+[node name="player" type="CollisionShape2D" parent="player" unique_id=1451969178]
+position = Vector2(0.5, 14)
+shape = SubResource("RectangleShape2D_tgmcw")

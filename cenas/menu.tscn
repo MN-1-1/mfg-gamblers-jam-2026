@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://datk8gbcq8vyl"]
+
+[ext_resource type="Texture2D" uid="uid://cel2gmvmm7usq" path="res://sprites/menu.png" id="1_64url"]
+[ext_resource type="Script" uid="uid://cnd38e6y0iths" path="res://cenas/menu.gd" id="1_hsu4v"]
+[ext_resource type="AudioStream" uid="uid://dv38okmhn8moa" path="res://musica/sinal.ogg" id="3_mmoso"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x3wso"]
+bg_color = Color(0, 0.63728523, 0.12905231, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.3019608, 0.12941177, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_64url"]
+bg_color = Color(1.0348111e-06, 0.4078937, 0.06796392, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1.4740043e-07, 0.17178825, 0.06216257, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nbnbt"]
+bg_color = Color(1.973361e-06, 0.8110321, 0.1750538, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(8.122064e-08, 0.19312838, 0.073187135, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hsu4v"]
+bg_color = Color(1.973361e-06, 0.8110321, 0.1750538, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(8.122064e-08, 0.19312838, 0.073187135, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mmoso"]
+bg_color = Color(1.973361e-06, 0.8110321, 0.1750538, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(8.122064e-08, 0.19312838, 0.073187135, 1)
+
+[node name="menu" type="Control" unique_id=1684608208 node_paths=PackedStringArray("sinal")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_hsu4v")
+sinal = NodePath("sinal da escola")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=893436149]
+layout_mode = 0
+offset_right = 1154.0
+offset_bottom = 651.0
+texture = ExtResource("1_64url")
+
+[node name="Button" type="Button" parent="." unique_id=1510335852]
+layout_mode = 0
+offset_left = 386.00003
+offset_top = 349.0
+offset_right = 462.00006
+offset_bottom = 376.0
+scale = Vector2(5, 5)
+theme_override_styles/normal = SubResource("StyleBoxFlat_x3wso")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_64url")
+theme_override_styles/hover = SubResource("StyleBoxFlat_nbnbt")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_hsu4v")
+theme_override_styles/focus = SubResource("StyleBoxFlat_mmoso")
+text = "PLAY"
+
+[node name="Label" type="Label" parent="." unique_id=2020726472]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 600.0
+offset_right = 405.0
+offset_bottom = 642.0
+theme_override_font_sizes/font_size = 30
+text = "Tudo feito por MNCreations"
+
+[node name="sinal da escola" type="AudioStreamPlayer" parent="." unique_id=1000814181]
+stream = ExtResource("3_mmoso")
+volume_db = -8.0
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
