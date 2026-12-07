@@ -9,7 +9,8 @@ Jogo feito em **Godot 4** (GDScript) para a **The MFG Gambler's Jam 2026**.
 ## 📅 Devlog (Diário de Desenvolvimento)
 - **Dia 0:** Esperando o tema e preparando o projeto para a game jam.
 - **Dia 1:** Tema recebido (*"Cranked to 11"*), planejando a mecânica do jogo e o conceito de tempo decrescente.
-- **Dia 2:** Desenhando os sprites em pixel art — personagem principal, tilemap da escola e obstáculos (estudantes e mochilas). Configurando o tile set e programando a movimentação do player.
+- **Dia 2:** Desenhando os sprites em pixel art — personagem principal, tilemap da escola e obstáculos (estudantes e mochilas). Configurando o tile set, programando a movimentação do playere fazendo a música do jogo.
+- **Dia 3:** Programando os obstáculos. 
 
 ## 🛠️ Tecnologias / Tech Stack
 - **Engine:** Godot 4 (Compatibility Renderer)
