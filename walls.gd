@@ -1,0 +1,116 @@
+extends CharacterBody2D
+
+var começou = false
+var pode = true
+var acabou = false
+var passou = false
+var lv = 1
+@export var timer: Timer
+@export var label: Label
+@export var estudante: PackedScene
+var tempos = {
+	1: 15,
+	2: 13,
+	3: 10,
+	4: 8,
+	5: 7,
+	6: 6,
+	7: 5,
+	8: 4,
+	9: 3,
+	10: 2,
+	11: 1.5
+}
+var fase = 1
+var tremendo = false
+var estudantesp = [Vector2(177.5, 289.25), Vector2(54.25, 288.25), Vector2(-24, 101.25), Vector2(481.5, 150.25), Vector2(542, 201.5), Vector2(654.75, 283)]
+var estudantesd = [Vector2.UP, Vector2.UP, Vector2.RIGHT, Vector2.LEFT, Vector2.DOWN, Vector2.UP]
+func _ready() -> void:
+	if estudante == null:
+		await estudante != null
+	if estudante == null:
+		return
+	for i in range(6):
+		if estudante == null:
+			return
+		var e = estudante.instantiate()
+		e.position = estudantesp[i]
+		e.mudar(estudantesd[i], randi_range(1,4))
+		add_child(e)
+
+func _process(delta: float) -> void:
+	Walls.lv = fase
+	if Walls.começou and pode and timer != null:
+		pode = false
+		timer.start(tempos[fase])
+	if timer != null and label != null and Walls.começou and not acabou:
+		label.text = "%.1f" % timer.time_left
+		if float("%.1f" % timer.time_left) < 10:
+			label.position.x = 238.25
+		if float("%.1f" % timer.time_left) <= 3:
+			label.modulate = Color.RED
+			MusicaFundo.pitch_scale = 1.5
+			
+			tremer()
+
+
+func _on_timer_timeout() -> void:
+	acabou = true
+	timer.stop()
+	MusicaFundo.pitch_scale = 1
+	get_tree().change_scene_to_file("res://cenas/menu.tscn")
+func tremer():
+	if tremendo:
+		return
+	tremendo = true
+	$Camera2D.position.x += 10
+	await get_tree().create_timer(0.1).timeout
+	$Camera2D.position.x -= 20
+	await get_tree().create_timer(0.1).timeout
+	$Camera2D.position.x += 10
+	tremendo = false
+	
+	
+
+
+func _on_area_2d_body_entered(body: Node2D) -> void:
+	if body.name == "player":
+		passou = true
+		timer.stop()
+		fase += 5
+		label.text = str(tempos[fase])
+		match fase:
+			2:
+				body.global_position = Vector2(2500, -900)
+				position.y = -475
+				$Area2D/CollisionShape2D.position = Vector2(-640, -17)
+			3:
+				body.global_position = Vector2(930 * 4, 247 * 4)
+				position = Vector2(900, 0)
+				$Area2D/CollisionShape2D.position = Vector2(-580, 52)
+			4:
+				position = Vector2(900, -475)
+				$Area2D/CollisionShape2D.position = Vector2(41, 130)
+				$Area2D/CollisionShape2D.rotation = PI/2
+				scale = Vector2(0.8,0.8)
+				$Camera2D.zoom = Vector2(0.5, 0.5)
+				body.global_position = Vector2(3500, -1750)
+			5:
+				position = Vector2(1800, 0)
+				scale = Vector2(0.6,0.6)
+				$Camera2D.zoom = Vector2(0.667, 0.667)
+				body.global_position = Vector2(7200, 400)
+			6:
+				position = Vector2(1800, -400)
+				scale = Vector2(0.5,0.5)
+				$Camera2D.zoom = Vector2(0.8, 0.8)
+				body.global_position = Vector2(7200, -1200)
+				$Area2D/CollisionShape2D.position.y = 145
+				$Area2D/CollisionShape2D.scale = Vector2(2,2)
+		$Label.modulate = Color.WHITE
+		pode = true
+		Walls.começou = false
+		MusicaFundo.pitch_scale = 1
+		set_process_input(false)
+		await get_tree().create_timer(2).timeout
+		set_process_input(true)
