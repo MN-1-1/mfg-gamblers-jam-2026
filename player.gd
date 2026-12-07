@@ -1,0 +1,48 @@
+extends CharacterBody2D
+
+
+const SPEED = 300.0
+const JUMP_VELOCITY = -400.0
+var começou = false
+var dash = true
+var noDash = false
+var dir = Vector2.ZERO
+@onready var sprite = $AnimatedSprite2D
+
+func _physics_process(delta: float) -> void:
+
+	# Get the input direction and handle the movement/deceleration.
+	# As good practice, you should replace UI actions with custom gameplay actions.
+	var direction = Input.get_vector("esquerda", "direita", "cima", "baixo")
+	if direction and not noDash:
+		velocity = direction * SPEED
+		if sprite != null:
+			sprite.play("andando")
+			if direction.x != 0:
+				sprite.flip_h = direction.x < 0
+		if not começou:
+			começou = true
+	elif not noDash:
+		velocity = Vector2.ZERO
+		if sprite != null:
+			sprite.play("idle")
+	if Input.is_action_pressed("dash") and not noDash and dash:
+		if direction == Vector2.ZERO:
+			if sprite.flip_h:
+				dir = Vector2.LEFT
+			else:
+				dir = Vector2.RIGHT
+		else:
+			dir = direction
+		dashar()
+	if noDash:
+		velocity = dir * SPEED * 2
+	move_and_slide()
+func dashar():
+	sprite.play("dash")
+	noDash = true
+	dash = false
+	await get_tree().create_timer(0.3).timeout
+	noDash = false
+	await get_tree().create_timer(1).timeout
+	dash = true
