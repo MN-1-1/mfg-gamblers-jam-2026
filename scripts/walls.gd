@@ -5,9 +5,11 @@ var pode = true
 var acabou = false
 var passou = false
 var lv = 1
+var pular = true
 @export var timer: Timer
 @export var label: Label
 @export var estudante: PackedScene
+var cuticine = 3
 var tempos = {
 	1: 15,
 	2: 13,
@@ -49,7 +51,10 @@ func _process(delta: float) -> void:
 			label.position.x = 238.25
 		if float("%.1f" % timer.time_left) <= 3:
 			label.modulate = Color.RED
-			MusicaFundo.pitch_scale = 1.5
+			if fase == 11:
+				MusicaFundo.pitch_scale = 2
+			else:
+				MusicaFundo.pitch_scale = 1.5
 			
 			tremer()
 
@@ -57,8 +62,9 @@ func _process(delta: float) -> void:
 func _on_timer_timeout() -> void:
 	acabou = true
 	timer.stop()
-	MusicaFundo.pitch_scale = 1
-	get_tree().change_scene_to_file("res://cenas/menu.tscn")
+	MusicaFundo.pitch_scale = 0.5
+	Walls.cuticine = 2
+	get_tree().change_scene_to_file("res://cenas/cutcines.tscn")
 func tremer():
 	if tremendo:
 		return
@@ -77,13 +83,17 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body.name == "player":
 		passou = true
 		timer.stop()
-		fase += 5
+		if fase < 11:
+			fase += 1
+		else:
+			Walls.cuticine = 3
+			get_tree().change_scene_to_file("res://cenas/cutcines.tscn")
 		label.text = str(tempos[fase])
 		match fase:
 			2:
 				body.global_position = Vector2(2500, -900)
 				position.y = -475
-				$Area2D/CollisionShape2D.position = Vector2(-640, -17)
+				$Area2D/CollisionShape2D.position = Vector2(-640, -17)	
 			3:
 				body.global_position = Vector2(930 * 4, 247 * 4)
 				position = Vector2(900, 0)
@@ -100,6 +110,7 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 				scale = Vector2(0.6,0.6)
 				$Camera2D.zoom = Vector2(0.667, 0.667)
 				body.global_position = Vector2(7200, 400)
+				$Area2D/CollisionShape2D.scale = Vector2(2,2)
 			6:
 				position = Vector2(1800, -400)
 				scale = Vector2(0.5,0.5)
@@ -107,10 +118,47 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 				body.global_position = Vector2(7200, -1200)
 				$Area2D/CollisionShape2D.position.y = 145
 				$Area2D/CollisionShape2D.scale = Vector2(2,2)
+			7:
+				position = Vector2(2300, 0)
+				body.global_position = Vector2(9250, 400)
+				$Area2D/CollisionShape2D.position.y = 110
+			8:
+				position = Vector2(2300, -400)
+				scale = Vector2(0.4,0.4)
+				$Camera2D.zoom = Vector2(1, 1)
+				body.global_position = Vector2(9250, -1200)
+				$Area2D/CollisionShape2D.position.y = 190
+				$Area2D/CollisionShape2D.scale = Vector2(3,3)
+			9:
+				position = Vector2(2700, 0)
+				scale = Vector2(0.2,0.2)
+				$Camera2D.zoom = Vector2(2, 2)
+				body.global_position = Vector2(10800, 150)
+				$Area2D/CollisionShape2D.position = Vector2(-120, -110)
+				$Area2D/CollisionShape2D.scale = Vector2(4,4)
+				$Area2D/CollisionShape2D.rotation = 0
+			10:
+				position = Vector2(2700, -300)
+				scale = Vector2(0.15,0.15)
+				$Camera2D.zoom = Vector2(2.667, 2.667)
+				body.global_position = Vector2(10800, -1100)
+				$Area2D/CollisionShape2D.position = Vector2(25, 150)
+				$Area2D/CollisionShape2D.scale = Vector2(7,7)
+				$Area2D/CollisionShape2D.rotation = PI/2
+			11:
+				position = Vector2(3000, 0)
+				body.global_position = Vector2(12000, 0)
+				scale = Vector2(0.15,0.15)
+				$Camera2D.zoom = Vector2(2.667, 2.667)
+				$Area2D/CollisionShape2D.position = Vector2(25, 110)
+				$Area2D/CollisionShape2D.scale = Vector2(10,10)
+				$Area2D/CollisionShape2D.rotation = PI/2
+				
 		$Label.modulate = Color.WHITE
 		pode = true
 		Walls.começou = false
 		MusicaFundo.pitch_scale = 1
-		set_process_input(false)
-		await get_tree().create_timer(2).timeout
-		set_process_input(true)
+		if self == null:
+			set_process_input(false)
+			await get_tree().create_timer(2).timeout
+			set_process_input(true)
