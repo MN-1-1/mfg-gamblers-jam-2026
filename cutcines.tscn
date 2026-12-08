@@ -1,0 +1,192 @@
+[gd_scene format=3 uid="uid://dw8mnqnmfmrog"]
+
+[ext_resource type="Script" uid="uid://2mnm6mael6af" path="res://scripts/cutcines.gd" id="1_acb4m"]
+[ext_resource type="Texture2D" uid="uid://cadfsvk77slpk" path="res://sprites/escola.png" id="1_ww26k"]
+[ext_resource type="Texture2D" uid="uid://dedl44ptksq02" path="res://sprites/car.png" id="2_akkcp"]
+[ext_resource type="Texture2D" uid="uid://b8kpxgsll4ykn" path="res://sprites/menino (andando).png" id="3_430wx"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tioh5"]
+atlas = ExtResource("3_430wx")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bpgmy"]
+atlas = ExtResource("3_430wx")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_x3wso"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tioh5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bpgmy")
+}],
+"loop": 1,
+"name": &"andar",
+"speed": 5.0
+}]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_acb4m"]
+bg_color = Color(0, 0.63728523, 0.12905231, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.3019608, 0.12941177, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_430wx"]
+bg_color = Color(1.0348111e-06, 0.4078937, 0.06796392, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1.4740043e-07, 0.17178825, 0.06216257, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tioh5"]
+bg_color = Color(1.973361e-06, 0.8110321, 0.1750538, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(8.122064e-08, 0.19312838, 0.073187135, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bpgmy"]
+bg_color = Color(1.973361e-06, 0.8110321, 0.1750538, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(8.122064e-08, 0.19312838, 0.073187135, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tf7g3"]
+bg_color = Color(1.973361e-06, 0.8110321, 0.1750538, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(8.122064e-08, 0.19312838, 0.073187135, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bj3kj"]
+bg_color = Color(0, 0.21568628, 0.7372549, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.11764706, 0.31764707, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_37y2s"]
+bg_color = Color(0, 0, 0.4117647, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0.18039216, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_snagh"]
+bg_color = Color(0, 0, 0.5921569, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0.35686275, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ld8ro"]
+bg_color = Color(0, 0, 0.5921569, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0.35686275, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vi7wg"]
+bg_color = Color(0, 0, 0.5921569, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0.35686275, 1)
+
+[node name="Node2D" type="Node2D" unique_id=1328444303]
+script = ExtResource("1_acb4m")
+cutcine = 3
+
+[node name="escola" type="Sprite2D" parent="." unique_id=1155230837]
+position = Vector2(577, 324)
+scale = Vector2(18.03125, 10.25)
+texture = ExtResource("1_ww26k")
+
+[node name="Menino" type="AnimatedSprite2D" parent="." unique_id=1326338336]
+visible = false
+position = Vector2(500.00006, 288)
+scale = Vector2(5, 5)
+sprite_frames = SubResource("SpriteFrames_x3wso")
+animation = &"andar"
+
+[node name="Carro" type="Sprite2D" parent="." unique_id=1550017776]
+visible = false
+position = Vector2(576, 530)
+scale = Vector2(5, 5)
+texture = ExtResource("2_akkcp")
+
+[node name="Button" type="Button" parent="." unique_id=406044149]
+visible = false
+offset_left = 614.0
+offset_top = 396.0
+offset_right = 690.0
+offset_bottom = 423.0
+scale = Vector2(5, 5)
+theme_override_styles/normal = SubResource("StyleBoxFlat_acb4m")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_430wx")
+theme_override_styles/hover = SubResource("StyleBoxFlat_tioh5")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_bpgmy")
+theme_override_styles/focus = SubResource("StyleBoxFlat_tf7g3")
+disabled = true
+text = "PLAY"
+
+[node name="Button2" type="Button" parent="." unique_id=1018546520]
+visible = false
+offset_left = 154.00006
+offset_top = 396.0
+offset_right = 230.00006
+offset_bottom = 423.0
+scale = Vector2(5, 5)
+theme_override_styles/normal = SubResource("StyleBoxFlat_bj3kj")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_37y2s")
+theme_override_styles/hover = SubResource("StyleBoxFlat_snagh")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_ld8ro")
+theme_override_styles/focus = SubResource("StyleBoxFlat_vi7wg")
+disabled = true
+text = "MENU"
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1584142017]
+offset = Vector2(576, 324)
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1812160784]
+offset_top = -814.0
+offset_right = 1157.0
+offset_bottom = -1.0
+color = Color(0.08235294, 0.6039216, 0.9137255, 1)
+
+[node name="Label" type="Label" parent="." unique_id=2124060699]
+visible = false
+modulate = Color(0, 0, 0, 1)
+offset_left = 335.0
+offset_top = 69.0
+offset_right = 817.0
+offset_bottom = 206.0
+theme_override_font_sizes/font_size = 100
+text = "YOU LOSE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="." unique_id=2019652228]
+visible = false
+offset_left = 34.0
+offset_top = 249.0
+offset_right = 1821.0
+offset_bottom = 390.0
+theme_override_font_sizes/font_size = 50
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Button2" to="." method="_on_button_2_pressed"]
