@@ -94,6 +94,15 @@ grow_vertical = 2
 script = ExtResource("1_hsu4v")
 sinal = NodePath("sinal da escola")
 
+[node name="ColorRect" type="ColorRect" parent="." unique_id=208320915]
+z_index = -4096
+layout_mode = 0
+offset_left = -826.0
+offset_top = -2048.0
+offset_right = 4345.0
+offset_bottom = 1612.75
+color = Color(0, 0, 0, 1)
+
 [node name="TextureRect" type="TextureRect" parent="." unique_id=893436149]
 layout_mode = 0
 offset_right = 1154.0
@@ -141,6 +150,9 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_qcnrj")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_qygre")
 theme_override_styles/focus = SubResource("StyleBoxFlat_6l0hd")
 text = "CREDITS"
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=941710977]
+offset = Vector2(576, 324)
 
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="CREDITS" to="." method="_on_credits_pressed"]

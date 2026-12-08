@@ -111,6 +111,13 @@ border_color = Color(0, 0, 0.35686275, 1)
 script = ExtResource("1_acb4m")
 cutcine = 3
 
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=532695743]
+offset_left = -826.0
+offset_top = -2048.0
+offset_right = 4345.0
+offset_bottom = 1612.75
+color = Color(0, 0, 0, 1)
+
 [node name="escola" type="Sprite2D" parent="." unique_id=1155230837]
 position = Vector2(577, 324)
 scale = Vector2(18.03125, 10.25)
@@ -122,12 +129,6 @@ position = Vector2(500.00006, 288)
 scale = Vector2(5, 5)
 sprite_frames = SubResource("SpriteFrames_x3wso")
 animation = &"andar"
-
-[node name="Carro" type="Sprite2D" parent="." unique_id=1550017776]
-visible = false
-position = Vector2(576, 530)
-scale = Vector2(5, 5)
-texture = ExtResource("2_akkcp")
 
 [node name="Button" type="Button" parent="." unique_id=406044149]
 visible = false
@@ -167,10 +168,12 @@ offset_top = -814.0
 offset_right = 1157.0
 offset_bottom = -1.0
 color = Color(0.08235294, 0.6039216, 0.9137255, 1)
+metadata/_edit_use_anchors_ = true
 
 [node name="Label" type="Label" parent="." unique_id=2124060699]
 visible = false
 modulate = Color(0, 0, 0, 1)
+z_index = 2
 offset_left = 335.0
 offset_top = 69.0
 offset_right = 817.0
@@ -182,11 +185,19 @@ vertical_alignment = 1
 
 [node name="Label2" type="Label" parent="." unique_id=2019652228]
 visible = false
+z_index = 2
 offset_left = 34.0
 offset_top = 249.0
 offset_right = 1821.0
 offset_bottom = 390.0
 theme_override_font_sizes/font_size = 50
+
+[node name="Carro" type="Sprite2D" parent="." unique_id=1550017776]
+visible = false
+z_index = 1
+position = Vector2(576, 530)
+scale = Vector2(5, 5)
+texture = ExtResource("2_akkcp")
 
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="Button2" to="." method="_on_button_2_pressed"]

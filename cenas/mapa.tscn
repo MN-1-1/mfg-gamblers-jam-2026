@@ -5,6 +5,8 @@
 [ext_resource type="PackedScene" uid="uid://ct44yh5ppkccu" path="res://cenas/player.tscn" id="3_uhsl1"]
 [ext_resource type="Script" uid="uid://dw45bsgbdib4d" path="res://scripts/walls.gd" id="4_sw2mv"]
 [ext_resource type="PackedScene" uid="uid://cb8ilpegsd61a" path="res://cenas/estudantes.tscn" id="5_okwug"]
+[ext_resource type="Texture2D" uid="uid://chuodltehrxkv" path="res://sprites/setas.png" id="6_y6ojl"]
+[ext_resource type="Texture2D" uid="uid://bgnmt8t65ce6a" path="res://sprites/pause.png" id="7_fw2ke"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_sw2mv"]
 texture = ExtResource("1_n6ji8")
@@ -104,8 +106,36 @@ size = Vector2(37, 811.375)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tgmcw"]
 size = Vector2(32, 5.5)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_x3wso"]
+atlas = ExtResource("6_y6ojl")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fw2ke"]
+atlas = ExtResource("6_y6ojl")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s13sd"]
+atlas = ExtResource("6_y6ojl")
+region = Rect2(16, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qdfy1"]
+atlas = ExtResource("6_y6ojl")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uaioj"]
+atlas = ExtResource("6_y6ojl")
+region = Rect2(0, 32, 16, 16)
+
 [node name="Node2D" type="Node2D" unique_id=1645174816]
 scale = Vector2(4, 4)
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=858962127]
+z_index = -4096
+offset_left = -826.0
+offset_top = -2048.0
+offset_right = 4345.0
+offset_bottom = 1612.75
+color = Color(0, 0, 0, 1)
 
 [node name="paredes" type="TileMapLayer" parent="." unique_id=685068492]
 z_index = -4095
@@ -174,5 +204,55 @@ offset_top = -3.0
 offset_right = 16.5
 offset_bottom = 2.75
 
+[node name="botoes" type="Node2D" parent="walls" unique_id=164725531]
+modulate = Color(1, 1, 1, 0.29803923)
+z_index = 4096
+scale = Vector2(5, 5)
+
+[node name="ESQUERDA" type="TouchScreenButton" parent="walls/botoes" unique_id=1598665562]
+z_index = 4096
+position = Vector2(-6, 37.5)
+texture_normal = SubResource("AtlasTexture_x3wso")
+action = "esquerda"
+visibility_mode = 1
+
+[node name="CIMA" type="TouchScreenButton" parent="walls/botoes" unique_id=492707093]
+z_index = 4096
+position = Vector2(8.583, 29.033)
+texture_normal = SubResource("AtlasTexture_fw2ke")
+action = "cima"
+visibility_mode = 1
+
+[node name="DIREITA" type="TouchScreenButton" parent="walls/botoes" unique_id=1402591875]
+z_index = 4096
+position = Vector2(23, 37.5)
+texture_normal = SubResource("AtlasTexture_s13sd")
+action = "direita"
+visibility_mode = 1
+
+[node name="BAIXO" type="TouchScreenButton" parent="walls/botoes" unique_id=1442319642]
+z_index = 4096
+position = Vector2(8.583334, 46.158333)
+texture_normal = SubResource("AtlasTexture_qdfy1")
+action = "baixo"
+visibility_mode = 1
+
+[node name="DASH" type="TouchScreenButton" parent="walls/botoes" unique_id=121313005]
+z_index = 4096
+position = Vector2(108.28334, 37.49167)
+texture_normal = SubResource("AtlasTexture_uaioj")
+action = "dash"
+visibility_mode = 1
+
+[node name="TextureButton" type="TextureButton" parent="walls" unique_id=1879749897]
+z_index = 4096
+offset_left = -38.25
+offset_top = -71.0
+offset_right = 1.75
+offset_bottom = -31.0
+scale = Vector2(4, 4)
+texture_normal = ExtResource("7_fw2ke")
+
 [connection signal="timeout" from="walls/Timer" to="walls" method="_on_timer_timeout"]
 [connection signal="body_entered" from="walls/Area2D" to="walls" method="_on_area_2d_body_entered"]
+[connection signal="pressed" from="walls/TextureButton" to="walls" method="_on_texture_button_pressed"]

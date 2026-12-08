@@ -46,3 +46,6 @@ The MFG Gambler's Jam 2026
 
 Thank you for playing!"
 horizontal_alignment = 1
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=136169678]
+offset = Vector2(576, 324)
