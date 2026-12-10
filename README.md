@@ -12,6 +12,8 @@ Jogo feito em **Godot 4** (GDScript) para a **The MFG Gambler's Jam 2026**.
 - **Dia 2:** Desenhando os sprites em pixel art — personagem principal, tilemap da escola e obstáculos (estudantes e mochilas). Configurando o tile set, programando a movimentação do playere fazendo a música do jogo.
 - **Dia 3:** Programando os obstáculos. Fazendo as primeiras salas, colocando a musica do jogo e fazendo o menu. Primeiras 8 sals prontas. Faltam 3 salas, amanhã vou fazer elas e também 3 cutscenes, uma pra a derrota, outra pra vitória e outra para o começo.
 - **Dia 4:** Fazendo as ultimas 3 sals e começando as cutscenes. Cutscenes e creditos prontos. Jogo pronto pra mobile e compuatador. Planejando modificadores (porque se eu não fazer não vou ter nada para fazer).
+- **Dia 5:** Modificadores prontos, não consegui fazer muita coisa hoje.
+- **Dia 6:** Folga, estou com preguiça e não tem muita coisa para fazer, amanhã eu termino.
 
 ## 🛠️ Tecnologias / Tech Stack
 - **Engine:** Godot 4 (Compatibility Renderer)
