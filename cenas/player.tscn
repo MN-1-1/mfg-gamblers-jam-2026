@@ -1,9 +1,11 @@
 [gd_scene format=3 uid="uid://ct44yh5ppkccu"]
 
+[ext_resource type="Script" uid="uid://mbvle8o4q51e" path="res://scripts/player2.gd" id="1_15dsx"]
 [ext_resource type="Script" uid="uid://cvgm51kss6xwc" path="res://scripts/player.gd" id="1_xojfc"]
 [ext_resource type="Texture2D" uid="uid://b8kpxgsll4ykn" path="res://sprites/menino (andando).png" id="2_15dsx"]
 [ext_resource type="Texture2D" uid="uid://clsb0qsua6pnj" path="res://sprites/menino(dash).png" id="3_8v4ht"]
 [ext_resource type="Texture2D" uid="uid://dpyy50l8nnap3" path="res://sprites/menino (idle).png" id="4_4y2i1"]
+[ext_resource type="Texture2D" uid="uid://bgnmt8t65ce6a" path="res://sprites/pause.png" id="6_8v4ht"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ogt8j"]
 atlas = ExtResource("2_15dsx")
@@ -54,11 +56,22 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tgmcw"]
 size = Vector2(11, 2)
 
-[node name="player" type="Node2D" unique_id=770420010]
+[sub_resource type="Gradient" id="Gradient_15dsx"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
 
-[node name="player" type="CharacterBody2D" parent="." unique_id=366292703]
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_x3wso"]
+gradient = SubResource("Gradient_15dsx")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="player" type="Node2D" unique_id=770420010]
+script = ExtResource("1_15dsx")
+
+[node name="player" type="CharacterBody2D" parent="." unique_id=366292703 node_paths=PackedStringArray("lanterna")]
 scale = Vector2(1.5, 1.5)
 script = ExtResource("1_xojfc")
+lanterna = NodePath("Lanterna")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="player" unique_id=1618605157]
 sprite_frames = SubResource("SpriteFrames_x3wso")
@@ -67,3 +80,14 @@ animation = &"idle"
 [node name="player" type="CollisionShape2D" parent="player" unique_id=1451969178]
 position = Vector2(0.5, 14)
 shape = SubResource("RectangleShape2D_tgmcw")
+
+[node name="Lanterna" type="PointLight2D" parent="player" unique_id=2022223574]
+visible = false
+z_index = 4096
+energy = 1.5
+texture = SubResource("GradientTexture2D_x3wso")
+
+[node name="Sprite2D" type="Sprite2D" parent="player" unique_id=1449999802]
+position = Vector2(0, -20)
+rotation = 1.5707964
+texture = ExtResource("6_8v4ht")

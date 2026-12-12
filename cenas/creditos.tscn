@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://cadfsvk77slpk" path="res://sprites/escola.png" id="1_dmlrq"]
 [ext_resource type="Script" uid="uid://bqvxbdce10nls" path="res://scripts/creditos.gd" id="1_f7osg"]
 
-[node name="Control" type="Control" unique_id=2047624854]
+[node name="Control" type="Control" unique_id=2047624854 node_paths=PackedStringArray("camera")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -11,6 +11,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_f7osg")
+camera = NodePath("Camera2D")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1262577545]
 layout_mode = 0

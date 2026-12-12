@@ -107,9 +107,10 @@ border_width_right = 2
 border_width_bottom = 2
 border_color = Color(0, 0, 0.35686275, 1)
 
-[node name="Node2D" type="Node2D" unique_id=1328444303]
+[node name="Node2D" type="Node2D" unique_id=1328444303 node_paths=PackedStringArray("camera")]
 script = ExtResource("1_acb4m")
 cutcine = 3
+camera = NodePath("Camera2D")
 
 [node name="ColorRect2" type="ColorRect" parent="." unique_id=532695743]
 offset_left = -826.0

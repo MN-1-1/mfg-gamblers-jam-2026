@@ -150,10 +150,13 @@ tile_set = SubResource("TileSet_tgmcw")
 [node name="player" parent="." unique_id=770420010 instance=ExtResource("3_uhsl1")]
 position = Vector2(-27, 275)
 
-[node name="walls" type="CharacterBody2D" parent="." unique_id=1850661963 node_paths=PackedStringArray("timer", "label")]
+[node name="walls" type="CharacterBody2D" parent="." unique_id=1850661963 node_paths=PackedStringArray("timer", "label", "camera", "node", "canvas")]
 script = ExtResource("4_sw2mv")
 timer = NodePath("Timer")
 label = NodePath("Label")
+camera = NodePath("Camera2D")
+node = NodePath("..")
+canvas = NodePath("../CanvasModulate")
 estudante = ExtResource("5_okwug")
 
 [node name="Camera2D" type="Camera2D" parent="walls" unique_id=552130412]
@@ -252,6 +255,11 @@ offset_right = 1.75
 offset_bottom = -31.0
 scale = Vector2(4, 4)
 texture_normal = ExtResource("7_fw2ke")
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1300356713]
+visible = false
+z_index = 4095
+color = Color(0.039215688, 0.039215688, 0.078431375, 1)
 
 [connection signal="timeout" from="walls/Timer" to="walls" method="_on_timer_timeout"]
 [connection signal="body_entered" from="walls/Area2D" to="walls" method="_on_area_2d_body_entered"]
