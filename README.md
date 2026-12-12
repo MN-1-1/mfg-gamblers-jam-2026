@@ -15,7 +15,7 @@ Jogo feito em **Godot 4** (GDScript) para a **The MFG Gambler's Jam 2026**.
 - **Dia 5:** Modificadores prontos, não consegui fazer muita coisa hoje.
 - **Dia 6:** Folga, estou com preguiça e não tem muita coisa para fazer, amanhã eu termino.
 - **Dia 7:** Fazendo configurações dos modificadores para selecionar antes do jogo.
-- **Dia 8:** Terminando a versão final do jogo.
+- **Dia 8:** Terminando a versão final do jogo. Nova atualização.
 
 ## 🛠️ Tecnologias / Tech Stack
 - **Engine:** Godot 4 (Compatibility Renderer)
