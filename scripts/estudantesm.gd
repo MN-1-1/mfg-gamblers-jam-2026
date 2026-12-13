@@ -11,8 +11,9 @@ func _process(delta: float) -> void:
 	pass
 
 
-func mudar(dir, animaçao):
+func mudar(dir, animaçao, n):
 	if $estudantes == null:
 		return
 	$estudantes.dir = dir
 	$estudantes.animaçao = animaçao
+	$estudantes.numero

@@ -1,18 +1,34 @@
 extends CharacterBody2D
 
+var pausado = false
 var começou = false
 var pode = true
 var acabou = false
 var passou = false
 var lv = 1
 var pular = true
+var modo = {
+	"iniciante": false,
+	"multidao": false, # v
+	"cronometro": false, # v
+	"encerado": false, # v
+	"dash": false, # v
+	"apagao": false, # v
+	"panico": false, # v
+	"espelho": false, # v
+	"1dash": false, # v
+	"turbo": false # v
+}
 @export var timer: Timer
 @export var label: Label
+@export var camera: Camera2D
+@export var node: Node2D
+@export var canvas: CanvasModulate
 @export var estudante: PackedScene
 var cuticine = 3
 var tempos = {
 	1: 15,
-	2: 13,
+	2: 14,
 	3: 10,
 	4: 8,
 	5: 7,
@@ -25,26 +41,54 @@ var tempos = {
 }
 var fase = 1
 var tremendo = false
-var estudantesp = [Vector2(177.5, 289.25), Vector2(54.25, 288.25), Vector2(-24, 101.25), Vector2(481.5, 150.25), Vector2(542, 201.5), Vector2(654.75, 283)]
-var estudantesd = [Vector2.UP, Vector2.UP, Vector2.RIGHT, Vector2.LEFT, Vector2.DOWN, Vector2.UP]
+var estudantesp = [Vector2(177.5, 289.25), Vector2(54.25, 288.25), Vector2(-24, 101.25), Vector2(481.5, 150.25), Vector2(542, 201.5), Vector2(654.75, 283), Vector2(2625/4, 700/4), Vector2(1400/4, 1200/4)]
+var estudantesd = [Vector2.UP, Vector2.UP, Vector2.RIGHT, Vector2.LEFT, Vector2.DOWN, Vector2.UP, Vector2.DOWN, Vector2.UP]
+var pos3 = [Vector2(79.5, 251.5), Vector2(75, 167.75), Vector2(504, 283.75), Vector2(607.5, 136), Vector2(492.5, 172.75), Vector2(347.25, 233.5)]
 func _ready() -> void:
 	if estudante == null:
 		await estudante != null
 	if estudante == null:
 		return
-	for i in range(6):
+	var n = 0
+	if Walls.modo["multidao"]:
+		n = 2
+	for i in range(6+n):
 		if estudante == null:
 			return
 		var e = estudante.instantiate()
 		e.position = estudantesp[i]
-		e.mudar(estudantesd[i], randi_range(1,4))
+		e.mudar(estudantesd[i], randi_range(1,4), i)
 		add_child(e)
 
 func _process(delta: float) -> void:
+	if Walls.modo["turbo"] and not acabou and not passou:
+		Engine.time_scale = 1.4
+	else:
+		Engine.time_scale = 1
+	if Walls.modo["panico"] and label != null:
+		label.visible = false
+	if Walls.modo["espelho"] and camera != null:
+		camera.zoom.x = abs(camera.zoom.x) * -1
+	if Walls.modo["apagao"] and canvas != null:
+		canvas.visible = true
 	Walls.lv = fase
+	if timer != null:
+		timer.paused = Walls.pausado
+	if Walls.pausado: 
+		return
 	if Walls.começou and pode and timer != null:
 		pode = false
-		timer.start(tempos[fase])
+		if Walls.modo["iniciante"]:
+			timer.start(tempos[fase] + 1.5)
+		elif Walls.modo["cronometro"]:
+			if fase < 10:
+				timer.start(tempos[fase] - 1)
+			else:
+				timer.start(tempos[fase] - 0.8)
+		elif Walls.modo["dash"]:
+			timer.start(tempos[fase] + 1)
+		else:
+			timer.start(tempos[fase])
 	if timer != null and label != null and Walls.começou and not acabou:
 		label.text = "%.1f" % timer.time_left
 		if float("%.1f" % timer.time_left) < 10:
@@ -75,7 +119,12 @@ func tremer():
 	await get_tree().create_timer(0.1).timeout
 	$Camera2D.position.x += 10
 	tremendo = false
-	
+func ajustar_zoom_tela() -> void:
+	var tamanho_tela = get_viewport_rect().size
+	var largura_base = float(ProjectSettings.get_setting("display/window/size/viewport_width"))
+	var altura_base = float(ProjectSettings.get_setting("display/window/size/viewport_height"))
+	var fator = min(tamanho_tela.x / largura_base, tamanho_tela.y / altura_base)
+	camera.zoom = Vector2(fator/3, fator/3)	
 	
 
 
@@ -88,6 +137,7 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 		else:
 			Walls.cuticine = 3
 			get_tree().change_scene_to_file("res://cenas/cutcines.tscn")
+		$"../player".mudar_dash()
 		label.text = str(tempos[fase])
 		match fase:
 			2:
@@ -98,6 +148,11 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 				body.global_position = Vector2(930 * 4, 247 * 4)
 				position = Vector2(900, 0)
 				$Area2D/CollisionShape2D.position = Vector2(-580, 52)
+				var estudantes = get_tree().get_nodes_in_group("estudantes")
+				var c = 0
+				for estudante1 in estudantes:
+					estudante1.position = pos3[c]
+					c += 1
 			4:
 				position = Vector2(900, -475)
 				$Area2D/CollisionShape2D.position = Vector2(41, 130)
@@ -162,3 +217,7 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 			set_process_input(false)
 			await get_tree().create_timer(2).timeout
 			set_process_input(true)
+
+
+func _on_texture_button_pressed() -> void:
+	Walls.pausado = !Walls.pausado

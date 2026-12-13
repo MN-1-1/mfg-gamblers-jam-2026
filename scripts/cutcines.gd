@@ -5,18 +5,21 @@ extends Node2D
 @export var cutcine: int
 var texto = "Oh no, your car's here! Run as fast as you can 
                 before your car drives away."
-const POS_ESQUERDA_FORA = -150.0
+const POS_ESQUERDA_FORA = -200.0
 const POS_PORTAO_ESCOLA = 576
-const POS_DIREITA_FORA = 1300.0
+const POS_DIREITA_FORA = 1500.0
 const POS_CARRO = Vector2(562, 401)
 const POS_RUA = 465
 const POS_FORA = 530
+@export var camera: Camera2D
 func _ready() -> void:
 	cutcine = Walls.cuticine
 	match cutcine:
 		1:
+			#get_tree().change_scene_to_file("res://cenas/mapa.tscn")
 			tocar_cutscene_chegada()
 		2:
+			#get_tree().change_scene_to_file("res://cenas/menu.tscn")
 			tocar_cutscene_perdeu()
 		3:
 			tocar_cutscene_vitoria()
@@ -100,3 +103,9 @@ func _on_button_pressed() -> void:
 func _on_button_2_pressed() -> void:
 	get_tree().change_scene_to_file("res://cenas/menu.tscn")
 	MusicaFundo.pitch_scale = 1
+func ajustar_zoom_tela() -> void:
+	var tamanho_tela = get_viewport_rect().size
+	var largura_base = float(ProjectSettings.get_setting("display/window/size/viewport_width"))
+	var altura_base = float(ProjectSettings.get_setting("display/window/size/viewport_height"))
+	var fator = min(tamanho_tela.x / largura_base, tamanho_tela.y / altura_base)
+	camera.zoom = Vector2(fator, fator)	
